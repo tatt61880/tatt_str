@@ -88,8 +88,8 @@ textarea {
 
 #text-input {
   width: min(20rem, 65vw);
-  resize: vertical;
   white-space: pre;
+  resize: vertical;
 }
 
 #font-size-input {
