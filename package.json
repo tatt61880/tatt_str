@@ -26,7 +26,7 @@
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.6.0",
     "htmlhint": "^1.1.4",
-    "prettier": "^2.8.2",
+    "prettier": "3.10.2",
     "stylelint": "^17.14.1",
     "stylelint-config-recess-order": "^7.10.2",
     "stylelint-config-standard": "^40.0.0"

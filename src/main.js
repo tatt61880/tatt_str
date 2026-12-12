@@ -172,7 +172,7 @@
 
   function getDotGlyph(font, character) {
     // 濁点などが分かれた文字は、合成してから収録の有無を調べます。
-    const key = character.length === 1 ? FONT_ALIASES[character] ?? character : character.normalize('NFC');
+    const key = character.length === 1 ? (FONT_ALIASES[character] ?? character) : character.normalize('NFC');
     const code = key.charCodeAt(0);
     if (key.length !== 1 || !font.characters[code] || code < 32 || code === 127 || code === 173) return null;
     if (font.glyphs.has(key)) return font.glyphs.get(key);
@@ -308,7 +308,7 @@
         const bitmap = getDotGlyph(dotFont, character);
         const width = bitmap ? Math.round(bitmap.width * scale) : Math.ceil(contextPreview.measureText(character).width);
         return { character, bitmap, width };
-      })
+      }),
     );
     const lineHeight = fontSize + 6;
     canvasPreview.width = 4 + Math.max(...glyphs.map((line) => line.reduce((sum, glyph) => sum + glyph.width, 0)));
