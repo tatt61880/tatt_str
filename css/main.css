@@ -47,11 +47,27 @@ body {
   color: #666699;
 }
 
-h2 {
+h2,
+.output-heading {
   padding: 4px 10px;
   margin: 0;
-  font-size: 1.1rem;
   background-color: #e8edff;
+}
+
+h2 {
+  font-size: 1.1rem;
+}
+
+.output-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.output-heading h2 {
+  padding: 0;
 }
 
 p {
@@ -105,6 +121,16 @@ label {
   width: fit-content;
 }
 
+.checkbox-field:not([hidden]) {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.output-heading label {
+  font-size: 0.9rem;
+}
+
 .canvas-wrap {
   max-width: 100%;
   padding: 10px;
@@ -114,6 +140,15 @@ label {
 canvas {
   display: block;
   max-width: none;
+}
+
+#cv1 {
+  image-rendering: pixelated;
+}
+
+canvas.fit-width {
+  max-width: 100%;
+  height: auto;
 }
 
 .author {
@@ -132,10 +167,11 @@ canvas {
   }
 
   .field {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
   }
 
   #text-input {
-    width: min(100%, 20rem);
+    width: 100%;
   }
 }

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +10,7 @@
   <link rel="stylesheet" href="./css/main.css">
   <script src="./src/main.js" defer></script>
 </head>
+
 <body>
   <main id="contents">
     <header id="header">
@@ -29,6 +31,10 @@
           <span>フォントサイズ</span>
           <input type="number" id="font-size-input" min="2" max="20" step="1">
         </label>
+        <label class="checkbox-field" for="dot-font">
+          <input type="checkbox" id="dot-font" checked>
+          ドットフォント（サイズ10以上）
+        </label>
         <label class="checkbox-field" for="checkbox-draw-line">
           <input type="checkbox" id="checkbox-draw-line">
           ブロックの境界線を描画する
@@ -44,9 +50,15 @@
     </section>
 
     <section aria-labelledby="tatt-heading">
-      <h2 id="tatt-heading">Tatt文字列</h2>
+      <div class="output-heading">
+        <h2 id="tatt-heading">Tatt文字列</h2>
+        <label class="checkbox-field" for="fit-width" hidden>
+          <input type="checkbox" id="fit-width" checked>
+          幅に合わせる
+        </label>
+      </div>
       <div class="canvas-wrap">
-        <canvas id="cv2" width="2000" height="400"></canvas>
+        <canvas id="cv2" class="fit-width" width="1" height="1"></canvas>
       </div>
     </section>
 
@@ -57,10 +69,10 @@
       <h2 id="usage-heading">このプログラムの使い方</h2>
       <p>文字列やフォントサイズを変更すると、画像が自動的に更新されます。</p>
       <p>入力欄でEnterキーを押すと改行できます。空行も画像に反映されます。</p>
-      <p>
-        【2019/01/03追記】<br>
-        Windows上で動作確認をしていましたが、iOSなどのアンチエイリアスがかかるケース(「通常の文字列」がぼやけた表示になるケース)で、あまり良い変換にならないことがわかりましたm(__)m
-      </p>
+      <p>「通常の文字列」の輪郭がぼやけていると、Tatt文字列の線がつながって見えることがあります。文字がつぶれるときは、フォントサイズを10以上にして「ドットフォント」をオンにしてみてください。</p>
+      <p>ドットフォントには<a href="https://github.com/itouhiro/PixelMplus" target="_blank"
+          rel="noopener noreferrer">PixelMplus</a>を使用しています。サイズが9以下の場合や、PixelMplusに含まれない文字には、端末のフォントを使います。</p>
+      <p>画像が横幅に収まらないときは、「幅に合わせる」をオフにすると原寸で横スクロールできます。PNG画像はどちらの表示でも原寸で保存されます。</p>
     </section>
 
     <section aria-labelledby="author-heading">
@@ -68,10 +80,12 @@
       <table class="author" role="presentation">
         <tr>
           <td><img src="./images/tatt61880.png" alt="Tattアイコン"></td>
-          <td>たっと(Tatt) <a target="_blank" rel="noopener noreferrer" href="https://twitter.com/tatt61880">@tatt61880</a></td>
+          <td>たっと(Tatt) <a target="_blank" rel="noopener noreferrer" href="https://twitter.com/tatt61880">@tatt61880</a>
+          </td>
         </tr>
       </table>
     </section>
   </main>
 </body>
+
 </html>
