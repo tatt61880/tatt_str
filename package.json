@@ -16,7 +16,7 @@
   "scripts": {
     "lint": "npm run eslint && npm run html-validate && npm run stylelint && npm run prettier",
     "eslint": "eslint eslint.config.js ./src/*.js --fix",
-    "html-validate": "html-validate --preset standard \"./*.html\"",
+    "html-validate": "html-validate \"./*.html\"",
     "prettier": "prettier --write eslint.config.js \"src/*.js\" \"css/*.css\"",
     "stylelint": "stylelint ./css/*.css --fix"
   },
