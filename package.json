@@ -14,14 +14,16 @@
   },
   "homepage": "https://tatt61880.github.io/tatt_str/",
   "scripts": {
-    "lint": "npm run eslint && npm run htmlhint && npm run stylelint",
+    "lint": "npm run eslint && npm run htmlhint && npm run stylelint && npm run prettier",
     "eslint": "eslint eslint.config.js ./src/*.js --fix",
     "htmlhint": "htmlhint ./*.html",
+    "prettier": "prettier --write eslint.config.js \"src/*.js\" \"css/*.css\"",
     "stylelint": "stylelint ./css/*.css --fix"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.8.0",
+    "eslint-config-prettier": "^10.2.0",
     "globals": "^17.6.0",
     "htmlhint": "^1.1.4",
     "prettier": "^2.8.2",

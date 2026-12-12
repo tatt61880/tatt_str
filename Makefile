@@ -1,7 +1,7 @@
-all: node_modules
-	npm run eslint
-	npm run htmlhint
-	npm run stylelint
+all: node_modules/.package-lock.json
+	npm run lint
 
-node_modules:
-	npm install
+.PHONY: all
+
+node_modules/.package-lock.json: package.json package-lock.json
+	npm ci
