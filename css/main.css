@@ -199,14 +199,20 @@ label {
   transform: translateY(1px);
 }
 
-.checkbox-field {
-  width: fit-content;
-}
-
 .checkbox-field:not([hidden]) {
   display: flex;
-  gap: 4px;
+  gap: 6px;
   align-items: center;
+  width: fit-content;
+  min-height: 1.5rem;
+}
+
+.checkbox-field input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: #3057c6;
 }
 
 .output-heading label {
