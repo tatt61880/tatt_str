@@ -330,19 +330,31 @@ canvas.fit-width {
 }
 
 .author {
-  margin: 5px 10px;
-  text-align: center;
-  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 10px;
 }
 
-.author td {
-  padding: 0 10px;
+.author img {
+  width: min(96px, 25vw);
+  height: auto;
 }
 
-.author a {
-  display: block;
-  width: fit-content;
-  margin: 0.25em auto 0;
+.author dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 4px 10px;
+  margin: 4px 0 0;
+}
+
+.author dt {
+  text-align: right;
+}
+
+.author dd {
+  margin: 0;
 }
 
 @media (width <= 480px) {
