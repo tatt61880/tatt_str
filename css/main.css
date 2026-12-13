@@ -306,6 +306,12 @@ canvas.fit-width {
   padding: 0 10px;
 }
 
+.author a {
+  display: block;
+  width: fit-content;
+  margin: 0.25em auto 0;
+}
+
 @media (width <= 480px) {
   .title {
     font-size: 1.25rem;
