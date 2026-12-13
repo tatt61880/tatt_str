@@ -98,19 +98,32 @@
   function initFontSizes() {
     const group = document.querySelector('.font-sizes');
     const sizes = [...group.querySelectorAll('input')];
+    let slidingTouch = false;
+
     group.addEventListener('change', render);
+    // 短くなぞった後、押し始めの数字に届くクリックで選択が戻るのを防ぐ。
+    group.addEventListener('touchend', (event) => {
+      if (slidingTouch && event.cancelable) event.preventDefault();
+      if (event.touches.length === 0) slidingTouch = false;
+    });
     group.addEventListener('pointerdown', (start) => {
       if (!start.isPrimary || start.button !== 0) return;
+      if (start.pointerType === 'touch') slidingTouch = false;
       const original = sizes.find((input) => input.checked);
       let sliding = false;
 
       // 横に動き始めるまでは、通常のクリックと縦スクロールに任せる。
       function move(event) {
-        if (event.pointerId !== start.pointerId || !event.buttons) return;
+        if (event.pointerId !== start.pointerId) return;
+        if (!event.buttons) {
+          finish(event);
+          return;
+        }
         if (!sliding) {
           const dx = Math.abs(event.clientX - start.clientX);
           if (dx < 6 || dx <= Math.abs(event.clientY - start.clientY)) return;
           sliding = true;
+          if (start.pointerType === 'touch') slidingTouch = true;
           group.setPointerCapture(event.pointerId);
         }
         selectAt(event.clientX);
@@ -118,17 +131,20 @@
 
       function finish(event) {
         if (event.pointerId !== start.pointerId) return;
+        window.removeEventListener('pointerdown', finish, true);
         window.removeEventListener('pointermove', move);
         window.removeEventListener('pointerup', finish);
         window.removeEventListener('pointercancel', finish);
         if (!sliding) return;
         if (event.type === 'pointercancel') {
           original.click();
-        } else {
+        } else if (event.type === 'pointerup') {
           selectAt(event.clientX);
         }
       }
 
+      // pointerup を受け取れなかった場合も、次の押下に操作を持ち越さない。
+      window.addEventListener('pointerdown', finish, true);
       window.addEventListener('pointermove', move);
       window.addEventListener('pointerup', finish);
       window.addEventListener('pointercancel', finish);
