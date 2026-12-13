@@ -78,6 +78,17 @@ p {
   margin: 10px;
 }
 
+p a[target='_blank'] {
+  white-space: nowrap;
+}
+
+p a[target='_blank']::after {
+  display: inline-block;
+  margin-left: 0.2em;
+  font-size: 0.85em;
+  content: '↗';
+}
+
 .settings-body {
   display: grid;
   gap: 10px;
