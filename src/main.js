@@ -12,7 +12,6 @@
   const BLOCK_WIDTH_OUTPUT = 12;
   const BLOCK_HEIGHT_OUTPUT = 13;
   const FONT_NAME = '"MS Gothic", "Osaka-Mono", monospace';
-  const DEFAULT_FONT_SIZE = 12;
 
   const FONT_URL = 'https://cdn.jsdelivr.net/gh/itouhiro/PixelMplus@d89b95f04eeb95bf98bb09cb9234a2f99d186df5';
   const FONT_INTEGRITY = {
@@ -25,7 +24,6 @@
   let canvasOutput;
   let contextOutput;
   let textInput;
-  let fontSizeInput;
   let dotFontInput;
   let fontError = false;
   let drawLineInput;
@@ -48,14 +46,12 @@
     canvasOutput = document.getElementById('cv2');
     contextOutput = canvasOutput.getContext('2d');
     textInput = document.getElementById('text-input');
-    fontSizeInput = document.getElementById('font-size-input');
     dotFontInput = document.getElementById('dot-font');
     drawLineInput = document.getElementById('checkbox-draw-line');
     fitWidthInput = document.getElementById('fit-width');
 
     document.getElementById('version').textContent = VERSION_TEXT;
     textInput.value = 'Hello!!';
-    fontSizeInput.value = DEFAULT_FONT_SIZE;
 
     try {
       blockImage = await loadImage('./images/blocks.png?v=2023.11.11');
@@ -86,10 +82,7 @@
     observer.observe(canvasOutput.parentElement);
     fitWidthInput.addEventListener('change', updateFitWidth);
     textInput.addEventListener('input', render);
-    fontSizeInput.addEventListener('input', render);
-    fontSizeInput.addEventListener('blur', () => {
-      fontSizeInput.value = getFontSize();
-    });
+    document.querySelector('.font-sizes').addEventListener('change', render);
     dotFontInput.addEventListener('change', () => {
       fontError = false;
       render();
@@ -140,7 +133,7 @@
 
   function getDotSize() {
     if (!dotFontInput.checked) return 0;
-    return getFontSize() < 12 ? 10 : 12;
+    return getFontSize() === 10 ? 10 : 12;
   }
 
   function getFontCharacters(buffer) {
@@ -282,9 +275,7 @@
   }
 
   function getFontSize() {
-    const value = Math.round(fontSizeInput.valueAsNumber);
-    if (!Number.isFinite(value)) return DEFAULT_FONT_SIZE;
-    return Math.min(Number(fontSizeInput.max), Math.max(Number(fontSizeInput.min), value));
+    return Number(document.querySelector('input[name="font-size"]:checked').value);
   }
 
   function createGlyphLines(lines, fontSize, dotFont) {

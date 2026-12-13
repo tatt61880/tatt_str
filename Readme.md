@@ -16,7 +16,7 @@
 [描画処理](src/main.js) の `addTatt` は、縦・横・斜めにつながったドットをひとまとまりとして、顔と足の位置を決めます。
 
 - [ブロック画像](images/blocks.png) は1区画が25×19ピクセルです。素材を差し替えるときは `drawBlock` が参照する配置を確認し、読み込みURLの `?v=` に続く日付を更新してください。
-- ドットフォントは [PixelMplus](https://github.com/itouhiro/PixelMplus) をjsDelivrから読み込みます。サイズ10・11ではPixelMplus10、12以上ではPixelMplus12を使います。更新時は `FONT_URL` のコミットと、`FONT_INTEGRITY` の各ファイルのSHA-256を合わせて更新してください。読み込みに失敗した場合や未収録の文字には端末のフォントを使います。
+- ドットフォントは [PixelMplus](https://github.com/itouhiro/PixelMplus) をjsDelivrから読み込みます。サイズ10ではPixelMplus10、12以上ではPixelMplus12を使います。更新時は `FONT_URL` のコミットと、`FONT_INTEGRITY` の各ファイルのSHA-256を合わせて更新してください。読み込みに失敗した場合や未収録の文字には端末のフォントを使います。
 
 ## ローカルでの確認
 

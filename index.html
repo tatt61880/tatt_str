@@ -27,10 +27,17 @@
           <span>文字列</span>
           <textarea id="text-input" rows="3" autocomplete="off" maxlength="500"></textarea>
         </label>
-        <label class="field" for="font-size-input">
-          <span>フォントサイズ</span>
-          <input type="number" id="font-size-input" min="10" max="20" step="1">
-        </label>
+        <div class="field">
+          <span id="font-size-label">フォントサイズ</span>
+          <div class="font-sizes" role="radiogroup" aria-labelledby="font-size-label">
+            <label><input type="radio" name="font-size" value="10"><span>10</span></label>
+            <label><input type="radio" name="font-size" value="12" checked><span>12</span></label>
+            <label><input type="radio" name="font-size" value="14"><span>14</span></label>
+            <label><input type="radio" name="font-size" value="16"><span>16</span></label>
+            <label><input type="radio" name="font-size" value="18"><span>18</span></label>
+            <label><input type="radio" name="font-size" value="20"><span>20</span></label>
+          </div>
+        </div>
         <label class="checkbox-field" for="dot-font">
           <input type="checkbox" id="dot-font" checked>
           ドットフォント
