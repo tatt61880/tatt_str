@@ -83,6 +83,7 @@ p a[target='_blank'] {
   gap: 0.2em;
   align-items: center;
   max-width: 100%;
+  margin-inline: 0.2em;
 }
 
 p a[target='_blank']::after {
