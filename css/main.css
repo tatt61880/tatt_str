@@ -78,20 +78,23 @@ p {
   margin: 10px;
 }
 
-p a[target='_blank'] {
+a[target='_blank'] {
   display: inline-flex;
   gap: 0.2em;
   align-items: center;
   max-width: 100%;
+}
+
+p a[target='_blank'] {
   margin-inline: 0.2em;
 }
 
-p a[target='_blank']::after {
+a[target='_blank']::after {
   content: '↗';
 }
 
 @supports (mask: none) {
-  p a[target='_blank']::after {
+  a[target='_blank']::after {
     flex: none;
     width: 1em;
     height: 1em;
