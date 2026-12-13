@@ -13,8 +13,6 @@
   const BLOCK_HEIGHT_OUTPUT = 13;
   const FONT_NAME = '"MS Gothic", "Osaka-Mono", monospace';
   const DEFAULT_FONT_SIZE = 12;
-  const MIN_FONT_SIZE = 2;
-  const MAX_FONT_SIZE = 20;
 
   const FONT_URL = 'https://cdn.jsdelivr.net/gh/itouhiro/PixelMplus@d89b95f04eeb95bf98bb09cb9234a2f99d186df5';
   const FONT_INTEGRITY = {
@@ -93,6 +91,9 @@
     fitWidthInput.addEventListener('change', updateFitWidth);
     textInput.addEventListener('input', render);
     fontSizeInput.addEventListener('input', render);
+    fontSizeInput.addEventListener('blur', () => {
+      fontSizeInput.value = getFontSize();
+    });
     dotFontInput.addEventListener('change', () => {
       fontError = false;
       render();
@@ -142,9 +143,8 @@
   }
 
   function getDotSize() {
-    const fontSize = getFontSize();
-    if (!dotFontInput.checked || fontSize < 10) return 0;
-    return fontSize < 12 ? 10 : 12;
+    if (!dotFontInput.checked) return 0;
+    return getFontSize() < 12 ? 10 : 12;
   }
 
   function getFontCharacters(buffer) {
@@ -221,7 +221,6 @@
     const lines = text.split('\n');
     const fontSize = getFontSize();
 
-    dotFontInput.disabled = fontSize < 10;
     const size = getDotSize();
     if (text && size && !dotFonts.has(size)) loadDotFont(size);
     const dotFont = dotFonts.get(size);
@@ -287,10 +286,9 @@
   }
 
   function getFontSize() {
-    if (fontSizeInput.value === '') return DEFAULT_FONT_SIZE;
-    const value = Math.round(Number(fontSizeInput.value));
+    const value = Math.round(fontSizeInput.valueAsNumber);
     if (!Number.isFinite(value)) return DEFAULT_FONT_SIZE;
-    return Math.min(MAX_FONT_SIZE, Math.max(MIN_FONT_SIZE, value));
+    return Math.min(Number(fontSizeInput.max), Math.max(Number(fontSizeInput.min), value));
   }
 
   function createGlyphLines(lines, fontSize, dotFont) {
