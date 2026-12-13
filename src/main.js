@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const VERSION_TEXT = 'v2026.12.12';
+  const VERSION_TEXT = 'v2026.12.14';
 
   const ID_NO_BLOCK = -1;
   const ID_INITIAL = -2;
