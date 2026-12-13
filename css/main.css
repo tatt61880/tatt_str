@@ -224,6 +224,39 @@ label {
   font-size: 0.9rem;
 }
 
+.checkbox-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 27.5rem;
+}
+
+.checkbox-options label {
+  flex: auto;
+  padding: 4px 10px;
+  line-height: 1.5;
+  user-select: none;
+  background-color: #f0f3ff;
+  border: 1px solid #8a96c8;
+  border-radius: 5px;
+}
+
+@media (hover: hover) {
+  .checkbox-options label:hover {
+    background-color: #e0e7ff;
+    border-color: #666666;
+  }
+}
+
+.checkbox-options label:has(:focus-visible) {
+  outline: 2px solid #000055;
+  outline-offset: 1px;
+
+  & input {
+    outline: none;
+  }
+}
+
 .canvas-wrap {
   max-width: 100%;
   padding: 10px;
