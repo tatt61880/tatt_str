@@ -166,6 +166,53 @@ canvas.fit-width {
   height: auto;
 }
 
+#save-image {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  font: inherit;
+  font-weight: bold;
+  vertical-align: middle;
+  color: #ffffff;
+  cursor: pointer;
+  background-color: #3057c6;
+  border: 1px solid #1c378e;
+  border-radius: 6px;
+  box-shadow: 0 2px #1c378e;
+}
+
+#save-image:enabled svg {
+  color: #aaffff;
+}
+
+#save-image:disabled {
+  color: #626b85;
+  cursor: default;
+  background-color: #e8edff;
+  border-color: #bdc6df;
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  #save-image:enabled:hover {
+    background-color: #2449b1;
+  }
+}
+
+#save-image:focus-visible {
+  outline: 2px solid #000055;
+  outline-offset: 3px;
+}
+
+#save-image:enabled:active {
+  background-color: #1c378e;
+  box-shadow: 0 1px #1c378e;
+  transform: translateY(1px);
+}
+
 .author {
   margin: 5px 10px;
   text-align: center;
