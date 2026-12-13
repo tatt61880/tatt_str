@@ -373,9 +373,9 @@
       outputY += lineHeight + lineGap;
     }
     if (text && dotFont?.loading) {
-      status.textContent = 'ドットフォントを読み込んでいます…';
+      status.textContent = 'PixelMplusを読み込んでいます…';
     } else if (fontError) {
-      status.textContent = 'ドットフォントを読み込めなかったため、端末のフォントを使用しています。';
+      status.textContent = 'PixelMplusを読み込めなかったため、端末のフォントを使用しています。';
     } else {
       status.textContent = '';
     }
