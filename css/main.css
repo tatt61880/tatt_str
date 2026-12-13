@@ -154,6 +154,8 @@ label {
   grid-template-columns: repeat(6, 1fr);
   gap: 2px;
   padding: 3px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
   background-color: #edf1ff;
   border: 1px solid #c0cbff;
   border-radius: 9px;

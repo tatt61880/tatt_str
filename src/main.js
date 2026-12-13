@@ -85,7 +85,7 @@
     observer.observe(canvasOutput.parentElement);
     fitWidthInput.addEventListener('change', updateFitWidth);
     textInput.addEventListener('input', render);
-    document.querySelector('.font-sizes').addEventListener('change', render);
+    initFontSizes();
     dotFontInput.addEventListener('change', () => {
       fontError = false;
       render();
@@ -93,6 +93,52 @@
     drawLineInput.addEventListener('change', render);
 
     render();
+  }
+
+  function initFontSizes() {
+    const group = document.querySelector('.font-sizes');
+    const sizes = [...group.querySelectorAll('input')];
+    group.addEventListener('change', render);
+    group.addEventListener('pointerdown', (start) => {
+      if (!start.isPrimary || start.button !== 0) return;
+      const original = sizes.find((input) => input.checked);
+      let sliding = false;
+
+      // 横に動き始めるまでは、通常のクリックと縦スクロールに任せる。
+      function move(event) {
+        if (event.pointerId !== start.pointerId || !event.buttons) return;
+        if (!sliding) {
+          const dx = Math.abs(event.clientX - start.clientX);
+          if (dx < 6 || dx <= Math.abs(event.clientY - start.clientY)) return;
+          sliding = true;
+          group.setPointerCapture(event.pointerId);
+        }
+        selectAt(event.clientX);
+      }
+
+      function finish(event) {
+        if (event.pointerId !== start.pointerId) return;
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', finish);
+        window.removeEventListener('pointercancel', finish);
+        if (!sliding) return;
+        if (event.type === 'pointercancel') {
+          original.click();
+        } else {
+          selectAt(event.clientX);
+        }
+      }
+
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', finish);
+      window.addEventListener('pointercancel', finish);
+    });
+
+    function selectAt(x) {
+      const size = sizes.find((input) => x <= input.getBoundingClientRect().right) ?? sizes.at(-1);
+      if (!size.checked) size.click();
+      size.focus({ preventScroll: true });
+    }
   }
 
   function createPng() {
