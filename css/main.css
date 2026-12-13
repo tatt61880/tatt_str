@@ -157,10 +157,6 @@ canvas {
   max-width: none;
 }
 
-#cv1 {
-  image-rendering: pixelated;
-}
-
 canvas.fit-width {
   max-width: 100%;
   height: auto;

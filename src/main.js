@@ -22,9 +22,7 @@
   const FONT_ALIASES = { '〜': '～', '‖': '∥', '−': '－' };
   const dotFonts = new Map();
 
-  let canvasPreview;
   let canvasOutput;
-  let contextPreview;
   let contextOutput;
   let textInput;
   let fontSizeInput;
@@ -47,9 +45,7 @@
   document.addEventListener('DOMContentLoaded', initialize);
 
   async function initialize() {
-    canvasPreview = document.getElementById('cv1');
     canvasOutput = document.getElementById('cv2');
-    contextPreview = canvasPreview.getContext('2d');
     contextOutput = canvasOutput.getContext('2d');
     textInput = document.getElementById('text-input');
     fontSizeInput = document.getElementById('font-size-input');
@@ -292,43 +288,18 @@
   }
 
   function createGlyphLines(lines, fontSize, dotFont) {
-    const characters = lines.map(splitGraphemes);
-    if (!dotFont?.characters) {
-      drawPreview(lines, fontSize);
-      return characters.map((line) => line.map((character) => getCharData(character, fontSize)));
-    }
-
-    const scale = fontSize / dotFont.size;
-    const font = `${fontSize}px ${FONT_NAME}`;
-    contextPreview.font = font;
-    const glyphs = characters.map((line) =>
-      line.map((character) => {
-        const bitmap = getDotGlyph(dotFont, character);
-        const width = bitmap ? Math.round(bitmap.width * scale) : Math.ceil(contextPreview.measureText(character).width);
-        return { character, bitmap, width };
+    return lines.map((line) =>
+      splitGraphemes(line).map((character) => {
+        const bitmap = dotFont?.characters ? getDotGlyph(dotFont, character) : null;
+        if (bitmap === null) return getCharData(character, fontSize);
+        return getDotCharData(bitmap, fontSize, fontSize / dotFont.size);
       }),
     );
-    const lineHeight = fontSize + 6;
-    canvasPreview.width = 4 + Math.max(...glyphs.map((line) => line.reduce((sum, glyph) => sum + glyph.width, 0)));
-    canvasPreview.height = lines.length * lineHeight;
-    contextPreview.font = font;
-    contextPreview.fillStyle = 'blue';
-    contextPreview.textBaseline = 'alphabetic';
-    return glyphs.map((line, index) => {
-      let x = 2;
-      const baseline = index * lineHeight + 2 + fontSize;
-      return line.map(({ character, bitmap, width }) => {
-        const left = x;
-        x += width;
-        if (bitmap) return drawDotGlyph(bitmap, width, fontSize, scale, left, baseline);
-        contextPreview.fillText(character, left, baseline);
-        return getCharData(character, fontSize);
-      });
-    });
   }
 
-  function drawDotGlyph(bitmap, width, fontSize, scale, left, baseline) {
-    // 元の各ドットを整数境界まで拡大し、通常表示とブロックに同じ字形を使います。
+  function getDotCharData(bitmap, fontSize, scale) {
+    // 元の各ドットを整数境界まで拡大してブロックを配置します。
+    const width = Math.round(bitmap.width * scale);
     const data = createEmptyData(fontSize * 2, width);
     const top = Math.ceil(fontSize * 1.5);
     const ascent = bitmap.rows.length - 2;
@@ -341,7 +312,6 @@
         if ((bitmap.rows[y] & (1 << (bitmap.width - 1 - x))) === 0) continue;
         const x0 = Math.round(x * scale);
         const x1 = Math.round((x + 1) * scale);
-        contextPreview.fillRect(left + x0, baseline + y0, x1 - x0, y1 - y0);
         for (let row = top + y0; row < top + y1; row++) {
           data[row].fill(ID_SIMPLE, x0, x1);
         }
@@ -351,21 +321,6 @@
     }
     if (maxX < 0) return data;
     return data.map((row) => row.slice(minX, maxX + 1));
-  }
-
-  function drawPreview(lines, fontSize) {
-    const font = `${fontSize}px ${FONT_NAME}`;
-    contextPreview.font = font;
-
-    const measuredWidth = Math.ceil(Math.max(...lines.map((line) => contextPreview.measureText(line).width)));
-    canvasPreview.width = Math.max(1, measuredWidth + 4);
-    const lineHeight = fontSize + 6;
-    canvasPreview.height = lines.length * lineHeight;
-
-    contextPreview.font = font;
-    contextPreview.fillStyle = 'blue';
-    contextPreview.textBaseline = 'top';
-    lines.forEach((line, index) => contextPreview.fillText(line, 2, 2 + index * lineHeight));
   }
 
   function splitGraphemes(text) {
