@@ -28,6 +28,11 @@
   let fontError = false;
   let drawLineInput;
   let fitWidthInput;
+  let saveButton;
+  let copyButton;
+  let copyLabel;
+  let copyTimer;
+  let pendingCopy;
   let availableWidth = Infinity;
   let blockImage;
   let outputX = 0;
@@ -49,6 +54,9 @@
     dotFontInput = document.getElementById('dot-font');
     drawLineInput = document.getElementById('checkbox-draw-line');
     fitWidthInput = document.getElementById('fit-width');
+    saveButton = document.getElementById('save-image');
+    copyButton = document.getElementById('copy-image');
+    copyLabel = copyButton.querySelector('span');
 
     document.getElementById('version').textContent = VERSION_TEXT;
     textInput.value = 'Hello!!';
@@ -60,20 +68,15 @@
       return;
     }
 
-    document.getElementById('save-image').addEventListener('click', () => {
-      canvasOutput.toBlob((blob) => {
-        if (!blob) {
-          document.getElementById('status').textContent = '画像を保存できませんでした。';
-          return;
-        }
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'tatt-str.png';
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(url), 10000);
-      }, 'image/png');
-    });
+    saveButton.addEventListener('click', saveImage);
+    if (
+      typeof navigator.clipboard?.write === 'function' &&
+      typeof ClipboardItem === 'function' &&
+      (!ClipboardItem.supports || ClipboardItem.supports('image/png'))
+    ) {
+      copyButton.hidden = false;
+      copyButton.addEventListener('click', copyImage);
+    }
 
     const observer = new ResizeObserver(([entry]) => {
       availableWidth = entry.contentRect.width;
@@ -90,6 +93,60 @@
     drawLineInput.addEventListener('change', render);
 
     render();
+  }
+
+  function createPng() {
+    return new Promise((resolve, reject) => {
+      canvasOutput.toBlob((blob) => {
+        if (blob) {
+          resolve(blob);
+        } else {
+          reject(new Error('PNG画像を作成できませんでした。'));
+        }
+      }, 'image/png');
+    });
+  }
+
+  async function saveImage() {
+    try {
+      const blob = await createPng();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'tatt-str.png';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    } catch {
+      document.getElementById('status').textContent = '画像を保存できませんでした。';
+    }
+  }
+
+  function resetCopyLabel() {
+    clearTimeout(copyTimer);
+    copyTimer = null;
+    copyLabel.textContent = '画像をコピー';
+  }
+
+  async function copyImage() {
+    if (pendingCopy) return;
+    clearTimeout(copyTimer);
+    copyLabel.textContent = 'コピー中…';
+    const png = createPng();
+    pendingCopy = png;
+    // Safariでもクリック中に書き込みを開始できるように、PNGの生成を待たずに渡す。
+    const write = async () => navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
+    let message;
+    try {
+      // 書き込みが先に拒否された場合も、PNGの生成エラーを処理する。
+      await Promise.all([png, write()]);
+      message = 'コピー完了';
+    } catch {
+      message = 'コピー失敗';
+    }
+    if (pendingCopy !== png) return;
+    pendingCopy = null;
+    copyLabel.textContent = message;
+    copyTimer = setTimeout(resetCopyLabel, 1800);
   }
 
   function updateFitWidth() {
@@ -241,12 +298,17 @@
     const outputWidth = Math.ceil((maxWidth + 1.5) * BLOCK_WIDTH_OUTPUT);
     const outputHeight = glyphLines.length * lineHeight + (glyphLines.length - 1) * lineGap;
     const status = document.getElementById('status');
-    const save = document.getElementById('save-image');
+    // 編集前の画像に対するコピー結果を、新しい画像に表示しない。
+    if (pendingCopy || copyTimer) {
+      pendingCopy = null;
+      resetCopyLabel();
+    }
     if (outputWidth > 16000 || outputHeight > 16000 || outputWidth * outputHeight > 16000000) {
       canvasOutput.width = canvasOutput.height = 1;
       updateFitWidth();
       status.textContent = '画像が大きすぎます。文字数や行数を減らしてください。';
-      save.disabled = true;
+      saveButton.disabled = true;
+      copyButton.disabled = true;
       return;
     }
     canvasOutput.width = text.length ? outputWidth : 1;
@@ -271,7 +333,8 @@
     } else {
       status.textContent = '';
     }
-    save.disabled = text.length === 0 || dotFont?.loading === true;
+    saveButton.disabled = text.length === 0 || dotFont?.loading === true;
+    copyButton.disabled = saveButton.disabled;
   }
 
   function getFontSize() {

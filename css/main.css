@@ -217,7 +217,13 @@ canvas.fit-width {
   height: auto;
 }
 
-#save-image {
+.image-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.image-actions button:not([hidden]) {
   display: inline-flex;
   gap: 8px;
   align-items: center;
@@ -226,7 +232,6 @@ canvas.fit-width {
   padding: 8px 18px;
   font: inherit;
   font-weight: bold;
-  vertical-align: middle;
   color: #ffffff;
   cursor: pointer;
   background-color: #3057c6;
@@ -235,11 +240,15 @@ canvas.fit-width {
   box-shadow: 0 2px #1c378e;
 }
 
-#save-image:enabled svg {
+#copy-image span {
+  min-width: 6em;
+}
+
+.image-actions button:enabled svg {
   color: #aaffff;
 }
 
-#save-image:disabled {
+.image-actions button:disabled {
   color: #626b85;
   cursor: default;
   background-color: #e8edff;
@@ -248,17 +257,17 @@ canvas.fit-width {
 }
 
 @media (hover: hover) {
-  #save-image:enabled:hover {
+  .image-actions button:enabled:hover {
     background-color: #2449b1;
   }
 }
 
-#save-image:focus-visible {
+.image-actions button:focus-visible {
   outline: 2px solid #000055;
   outline-offset: 3px;
 }
 
-#save-image:enabled:active {
+.image-actions button:enabled:active {
   background-color: #1c378e;
   box-shadow: 0 1px #1c378e;
   transform: translateY(1px);
@@ -287,5 +296,14 @@ canvas.fit-width {
   #text-input,
   .font-sizes {
     width: 100%;
+  }
+}
+
+@media (width <= 380px) {
+  .image-actions button:not([hidden]) {
+    flex: auto;
+    gap: 4px;
+    padding-inline: 6px;
+    font-size: 0.9375rem;
   }
 }

@@ -62,13 +62,20 @@
       </div>
     </section>
 
-    <p>
+    <p class="image-actions">
       <button id="save-image" type="button" disabled>
         <svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" fill="currentColor">
           <path d="M5 1h2v4h3v1H9v1H8v1H7v1H5V8H4V7H3V6H2V5h3Z"/>
           <path d="M1 8h1v2h8V8h1v3H1Z"/>
         </svg>
         PNG画像を保存
+      </button>
+      <button id="copy-image" type="button" hidden disabled>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" fill="currentColor">
+          <path d="M1 1h7v2H7V2H2v5h1v1H1Z"/>
+          <path fill-rule="evenodd" d="M4 4h7v7H4ZM5 5v5h5V5Z"/>
+        </svg>
+        <span aria-live="polite">画像をコピー</span>
       </button>
     </p>
     <p id="status" role="status" aria-live="polite"></p>
@@ -80,7 +87,7 @@
       <p>Tatt文字列の線がつながって文字がつぶれるときは、「ドットフォント」をオンにしてみてください。</p>
       <p>ドットフォントには<a href="https://github.com/itouhiro/PixelMplus" target="_blank"
           rel="noopener noreferrer">PixelMplus</a>を使用しています。PixelMplusに含まれない文字には端末のフォントを使います。</p>
-      <p>「横幅に収める」をオフにすると、画像を原寸で表示して横にスクロールできます。PNG画像は設定にかかわらず原寸で保存されます。</p>
+      <p>「横幅に収める」をオフにすると、画像を原寸で表示して横にスクロールできます。保存やコピーには、設定にかかわらず原寸の画像を使います。</p>
     </section>
 
     <section aria-labelledby="author-heading">
