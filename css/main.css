@@ -116,6 +116,10 @@ p a[target='_blank']::after {
   max-width: 100%;
 }
 
+.field > span {
+  font-weight: 600;
+}
+
 input,
 textarea {
   padding: 4px 6px;
