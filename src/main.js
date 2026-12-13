@@ -108,6 +108,11 @@
     });
     group.addEventListener('pointerdown', (start) => {
       if (!start.isPrimary || start.button !== 0) return;
+      // 前の操作でキャプチャが残っていても、欄外の押下でサイズ変更を始めない。
+      if (group.hasPointerCapture(start.pointerId) && !group.contains(document.elementFromPoint(start.clientX, start.clientY))) {
+        group.releasePointerCapture(start.pointerId);
+        return;
+      }
       if (start.pointerType === 'touch') slidingTouch = false;
       const original = sizes.find((input) => input.checked);
       let sliding = false;
