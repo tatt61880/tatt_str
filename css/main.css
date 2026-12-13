@@ -341,13 +341,19 @@ canvas.fit-width {
 }
 
 .author img {
-  width: min(96px, 25vw);
+  flex: 1;
+  min-width: 48px;
+  max-width: 96px;
   height: auto;
+}
+
+.author > div {
+  flex: 1;
 }
 
 .author dl {
   display: grid;
-  grid-template-columns: auto auto;
+  grid-template-columns: max-content 1fr;
   gap: 4px 10px;
   margin: 4px 0 0;
 }
@@ -357,6 +363,9 @@ canvas.fit-width {
 }
 
 .author dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 1em;
   margin: 0;
 }
 
@@ -368,6 +377,16 @@ canvas.fit-width {
   .settings-body,
   .field {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width < 20rem) {
+  .author dl {
+    grid-template-columns: 1fr;
+  }
+
+  .author dt {
+    text-align: left;
   }
 }
 
