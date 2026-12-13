@@ -104,6 +104,7 @@ p a[target='_blank']::after {
 
 .settings-body {
   display: grid;
+  grid-template-columns: minmax(0, max-content);
   gap: 10px;
   padding: 12px 10px;
 }
@@ -113,8 +114,6 @@ p a[target='_blank']::after {
   grid-template-columns: minmax(7rem, auto) minmax(0, 20rem);
   gap: 8px;
   align-items: center;
-  width: fit-content;
-  max-width: 100%;
 }
 
 .field > span {
@@ -136,7 +135,7 @@ textarea {
 
 #text-input,
 .font-sizes {
-  width: min(20rem, 65vw);
+  width: 100%;
 }
 
 #text-input {
@@ -230,7 +229,6 @@ label {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  max-width: 27.5rem;
 }
 
 .checkbox-options label {
@@ -352,14 +350,9 @@ canvas.fit-width {
     font-size: 1.25rem;
   }
 
+  .settings-body,
   .field {
     grid-template-columns: minmax(0, 1fr);
-    width: 100%;
-  }
-
-  #text-input,
-  .font-sizes {
-    width: 100%;
   }
 }
 
