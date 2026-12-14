@@ -25,7 +25,6 @@
   let contextOutput;
   let textInput;
   let dotFontInput;
-  let fontError = false;
   let drawLineInput;
   let fitWidthInput;
   let saveButton;
@@ -102,7 +101,12 @@
     });
     initFontSizes();
     dotFontInput.addEventListener('change', () => {
-      fontError = false;
+      // オフからオンに戻したときは、取得できなかった書体を再試行する。
+      if (dotFontInput.checked) {
+        for (const [size, font] of dotFonts) {
+          if (font.failed) dotFonts.delete(size);
+        }
+      }
       render();
     });
     drawLineInput.addEventListener('change', render);
@@ -258,15 +262,11 @@
       font.characters = characters;
     } catch {
       // 通信できないときも端末のフォントで生成・保存できます。
-      dotFonts.delete(size);
-      if (getDotSize() === size) {
-        dotFontInput.checked = false;
-        fontError = true;
-      }
+      font.failed = true;
     } finally {
       clearTimeout(timer);
       font.loading = false;
-      if (getDotSize() === size || fontError) render();
+      if (getDotSize() === size) render();
     }
   }
 
@@ -410,7 +410,7 @@
     }
     if (text && dotFont?.loading) {
       status.textContent = 'PixelMplusを読み込んでいます…';
-    } else if (fontError) {
+    } else if (text && dotFont?.failed) {
       status.textContent = 'PixelMplusを読み込めなかったため、端末のフォントを使用しています。';
     } else {
       status.textContent = '';
