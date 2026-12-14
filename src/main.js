@@ -84,7 +84,22 @@
     });
     observer.observe(canvasOutput.parentElement);
     fitWidthInput.addEventListener('change', updateFitWidth);
-    textInput.addEventListener('input', render);
+    const pasteError = document.getElementById('paste-error');
+    textInput.addEventListener('paste', (event) => {
+      pasteError.textContent = '';
+      if (!event.clipboardData) return;
+      const pasted = event.clipboardData.getData('text/plain').replace(/\r\n?/g, '\n');
+      const selected = textInput.selectionEnd - textInput.selectionStart;
+      if (textInput.value.length - selected + pasted.length > textInput.maxLength) {
+        // maxlength による貼り付け末尾の切り捨てを避け、選択中の元の文字列も残す。
+        event.preventDefault();
+        pasteError.textContent = `貼り付けると${textInput.maxLength}文字を超えます。絵文字などは2文字分として数えます。`;
+      }
+    });
+    textInput.addEventListener('input', () => {
+      pasteError.textContent = '';
+      render();
+    });
     initFontSizes();
     dotFontInput.addEventListener('change', () => {
       fontError = false;
@@ -330,7 +345,7 @@
   }
 
   function render() {
-    const text = textInput.value.slice(0, 500).replace(/\r\n?/g, '\n');
+    const text = textInput.value.slice(0, textInput.maxLength).replace(/\r\n?/g, '\n');
     const lines = text.split('\n');
     const fontSize = getFontSize();
 

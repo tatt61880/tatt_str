@@ -119,6 +119,14 @@ a[target='_blank']::after {
   align-items: center;
 }
 
+#paste-error {
+  color: #a22818;
+}
+
+#paste-error:empty {
+  display: none;
+}
+
 .field > span {
   font-weight: 600;
 }
