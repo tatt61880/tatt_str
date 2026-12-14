@@ -299,6 +299,16 @@
   }
 
   function getDotGlyph(font, character) {
+    // 半角カナと半角濁点・半濁点は1書記素でも、フォントには別々に収録されている。
+    if (/^[ｦ-ﾝ][ﾞﾟ]$/u.test(character)) {
+      const kana = getDotGlyph(font, character[0]);
+      const mark = getDotGlyph(font, character[1]);
+      if (!kana || !mark) return null;
+      return {
+        width: kana.width + mark.width,
+        rows: kana.rows.map((row, y) => (row << mark.width) | mark.rows[y]),
+      };
+    }
     // 濁点などが分かれた文字は、合成してから収録の有無を調べます。
     const key = character.length === 1 ? (FONT_ALIASES[character] ?? character) : character.normalize('NFC');
     const code = key.charCodeAt(0);
