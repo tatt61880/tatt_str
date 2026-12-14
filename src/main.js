@@ -95,7 +95,13 @@
         pasteError.textContent = `貼り付けると${textInput.maxLength}文字を超えます。絵文字などは2文字分として数えます。`;
       }
     });
+    let replacingAll = false;
+    textInput.addEventListener('beforeinput', () => {
+      replacingAll = textInput.selectionStart === 0 && textInput.selectionEnd === textInput.value.length;
+    });
     textInput.addEventListener('input', () => {
+      if (replacingAll) canvasOutput.parentElement.scrollLeft = 0;
+      replacingAll = false;
       pasteError.textContent = '';
       render();
     });
