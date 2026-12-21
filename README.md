@@ -20,6 +20,10 @@
 - [ブロック画像](images/blocks.png) は1区画が25×19ピクセルです。素材を差し替えるときは `drawBlock` が参照する配置を確認し、読み込みURLの `?v=` に続く日付を更新してください。
 - ドットフォントは [PixelMplus](https://github.com/itouhiro/PixelMplus) をjsDelivrから読み込みます。サイズ10ではPixelMplus10、12以上ではPixelMplus12を使います。更新時は `FONT_URL` のコミットと、`FONT_INTEGRITY` の各ファイルのSHA-256を合わせて更新してください。読み込みに失敗した場合や未収録の文字には端末のフォントを使います。
 
+## 作者欄のロゴ
+
+[X](https://about.x.com/ja/who-we-are/brand-toolkit)、[Bluesky](https://bsky.social/about/support/icons)、[GitHub](https://brand.github.com/foundations/logo) のロゴの権利は各社に帰属します。
+
 ## ローカルでの確認
 
 PNGの保存まで試すには、リポジトリのルートで次のコマンドを実行し、[ローカルのページ](http://127.0.0.1:8000/) を開きます。
