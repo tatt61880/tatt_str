@@ -58,6 +58,7 @@
     copyLabel = copyButton.querySelector('span');
 
     document.getElementById('version').textContent = VERSION_TEXT;
+    watchTextInput();
 
     try {
       blockImage = await loadImage('./images/blocks.png?v=2023.11.11');
@@ -82,28 +83,6 @@
     });
     observer.observe(canvasOutput.parentElement);
     fitWidthInput.addEventListener('change', updateFitWidth);
-    const pasteError = document.getElementById('paste-error');
-    textInput.addEventListener('paste', (event) => {
-      pasteError.textContent = '';
-      if (!event.clipboardData) return;
-      const pasted = event.clipboardData.getData('text/plain').replace(/\r\n?/g, '\n');
-      const selected = textInput.selectionEnd - textInput.selectionStart;
-      if (textInput.value.length - selected + pasted.length > textInput.maxLength) {
-        // maxlength による貼り付け末尾の切り捨てを避け、選択中の元の文字列も残す。
-        event.preventDefault();
-        pasteError.textContent = `貼り付けると${textInput.maxLength}文字を超えます。絵文字などは2文字分として数えます。`;
-      }
-    });
-    let replacingAll = false;
-    textInput.addEventListener('beforeinput', () => {
-      replacingAll = textInput.selectionStart === 0 && textInput.selectionEnd === textInput.value.length;
-    });
-    textInput.addEventListener('input', () => {
-      if (replacingAll) canvasOutput.parentElement.scrollLeft = 0;
-      replacingAll = false;
-      pasteError.textContent = '';
-      render();
-    });
     initFontSizes();
     dotFontInput.addEventListener('change', () => {
       // オフからオンに戻したときは、取得できなかった書体を再試行する。
@@ -117,6 +96,48 @@
     drawLineInput.addEventListener('change', render);
 
     render();
+  }
+
+  function watchTextInput() {
+    // 読み込み中も末尾を残せるように、上限は貼り付けやドロップを検査できる時点で設定する。
+    textInput.maxLength = 500;
+    const pasteError = document.getElementById('paste-error');
+    let draggingSelection = false;
+    let replacingAll = false;
+
+    function guardLength(event, data, replacing, operation) {
+      pasteError.textContent = '';
+      if (!data) return;
+      const inserted = data.getData('text/plain').replace(/\r\n?/g, '\n');
+      const selected = replacing ? textInput.selectionEnd - textInput.selectionStart : 0;
+      if (textInput.value.length - selected + inserted.length <= textInput.maxLength) return;
+      event.preventDefault();
+      pasteError.textContent = `${operation}と${textInput.maxLength}文字を超えます。絵文字などは2文字分として数えます。`;
+    }
+
+    textInput.addEventListener('paste', (event) => guardLength(event, event.clipboardData, true, '貼り付ける'));
+    textInput.addEventListener('dragstart', () => {
+      draggingSelection = true;
+    });
+    textInput.addEventListener('dragend', () => {
+      draggingSelection = false;
+    });
+    textInput.addEventListener('drop', (event) => {
+      // 同じ入力欄で選択範囲を移動するときだけ、その文字数を引く。
+      // WebKit では移動でも dropEffect が none になることがある。
+      const effect = event.dataTransfer?.dropEffect;
+      const moving = draggingSelection && (effect === 'move' || (effect === 'none' && !event.ctrlKey && !event.altKey));
+      guardLength(event, event.dataTransfer, moving, 'ドロップする');
+    });
+    textInput.addEventListener('beforeinput', () => {
+      replacingAll = textInput.selectionStart === 0 && textInput.selectionEnd === textInput.value.length;
+    });
+    textInput.addEventListener('input', () => {
+      if (replacingAll) canvasOutput.parentElement.scrollLeft = 0;
+      replacingAll = false;
+      pasteError.textContent = '';
+      if (blockImage) render();
+    });
   }
 
   function initFontSizes() {
@@ -360,7 +381,22 @@
   }
 
   function render() {
-    const text = textInput.value.slice(0, textInput.maxLength).replace(/\r\n?/g, '\n');
+    const status = document.getElementById('status');
+    // 編集前の画像に対するコピー結果を、新しい画像に表示しない。
+    if (pendingCopy || copyTimer) {
+      pendingCopy = null;
+      resetCopyLabel();
+    }
+    // 復元などで maxlength を超えていた場合も、途中までの画像は保存させない。
+    if (textInput.value.length > textInput.maxLength) {
+      canvasOutput.width = canvasOutput.height = 1;
+      updateFitWidth();
+      status.textContent = `入力を${textInput.maxLength}文字以内にしてください。絵文字などは2文字分として数えます。`;
+      saveButton.disabled = true;
+      copyButton.disabled = true;
+      return;
+    }
+    const text = textInput.value.replace(/\r\n?/g, '\n');
     const lines = text.split('\n');
     const fontSize = getFontSize();
 
@@ -394,12 +430,6 @@
     const lineGap = 2 * BLOCK_HEIGHT_OUTPUT;
     const outputWidth = Math.ceil((maxWidth + 1.5) * BLOCK_WIDTH_OUTPUT);
     const outputHeight = glyphLines.length * lineHeight + (glyphLines.length - 1) * lineGap;
-    const status = document.getElementById('status');
-    // 編集前の画像に対するコピー結果を、新しい画像に表示しない。
-    if (pendingCopy || copyTimer) {
-      pendingCopy = null;
-      resetCopyLabel();
-    }
     const tooWide = outputWidth > 16000;
     const tooTall = outputHeight > 16000;
     const tooLarge = outputWidth * outputHeight > 16000000;
