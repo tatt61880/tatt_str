@@ -8,16 +8,17 @@
   <link rel="shortcut icon" href="./images/favicon.png?2023.11.11">
   <link rel="apple-touch-icon" sizes="152x152" href="./images/apple-touch-icon.png?2023.11.11">
   <link rel="stylesheet" href="./css/main.css">
+  <link rel="stylesheet" href="./css/page.css">
+  <script defer src="./src/header.js"></script>
   <script src="./src/main.js" defer></script>
 </head>
 
 <body>
   <main id="contents">
-    <header id="header">
-      <div id="top">
-        <h1 class="title">Tatt文字列生成ツール</h1>
-        <span id="version">vXXXX.XX.XX</span>
-      </div>
+    <header class="page-header" id="header">
+      <img src="./images/apple-touch-icon.png?2023.11.11" width="40" height="40" alt="">
+      <h1 id="top"><a class="page-title">Tatt文字列生成ツール</a></h1>
+      <small id="version"></small>
     </header>
 
     <section class="settings" aria-labelledby="settings-heading">
@@ -93,25 +94,29 @@
       <p>画像の保存やコピーは、表示倍率にかかわらず原寸で行います。</p>
     </section>
 
-    <section aria-labelledby="author-heading">
-      <h2 id="author-heading">このプログラムの作者</h2>
-      <div class="author">
-        <img src="./images/tatt61880.png" alt="Tattアイコン">
-        <div>
-          <strong>Tatt（たっと）</strong>
-          <dl>
-            <dt>X / Twitter:</dt>
-            <dd><a target="_blank" rel="noopener noreferrer" href="https://twitter.com/tatt61880">@tatt61880</a></dd>
-            <dt>GitHub:</dt>
-            <dd>
-              <a target="_blank" rel="me noopener noreferrer" href="https://github.com/tatt61880">tatt61880</a>
-              <a target="_blank" rel="noopener noreferrer" href="https://github.com/tatt61880/tatt_str">tatt61880/tatt_str</a>
-              <a target="_blank" rel="noopener noreferrer" href="https://tatt61880.github.io/">Pagesトップ</a>
-            </dd>
-          </dl>
-        </div>
+    <footer aria-labelledby="author-heading">
+      <h2 class="author-heading" id="author-heading">このツールの作者</h2>
+      <div class="profile">
+        <img class="profile-icon" src="./images/tatt61880.png" width="96" height="96" alt="Tattアイコン">
+        <p class="profile-name">Tatt<wbr>（たっと）</p>
+        <dl class="profile-links">
+          <dt>X<span class="former-name">(Twitter)</span>:</dt>
+          <dd>
+            <a target="_blank" rel="me noopener noreferrer" href="https://twitter.com/tatt61880">@tatt61880</a>
+          </dd>
+          <dt>Bluesky:</dt>
+          <dd>
+            <a target="_blank" rel="me noopener noreferrer" href="https://bsky.app/profile/tatt61880.bsky.social"><span>@tatt61880.<wbr>bsky.social</span></a>
+          </dd>
+          <dt>GitHub:</dt>
+          <dd>
+            <a target="_blank" rel="me noopener noreferrer" href="https://github.com/tatt61880">tatt61880</a>
+            <a target="_blank" rel="noopener noreferrer" href="https://github.com/tatt61880/tatt_str"><span>tatt61880/<wbr>tatt_str</span></a>
+            <a target="_blank" rel="noopener noreferrer" href="https://tatt61880.github.io/">Pagesトップ</a>
+          </dd>
+        </dl>
       </div>
-    </section>
+    </footer>
   </main>
 </body>
 
