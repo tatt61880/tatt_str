@@ -421,7 +421,8 @@
       }
       maxWidth = Math.max(maxWidth, width);
     }
-    if (!Number.isFinite(outputTop)) {
+    const blank = !Number.isFinite(outputTop);
+    if (blank) {
       outputTop = 0;
       outputBottom = fontSize * BLOCK_HEIGHT_OUTPUT;
     }
@@ -461,6 +462,8 @@
     }
     if (text && dotFont?.loading) {
       status.textContent = 'PixelMplusを読み込んでいます…';
+    } else if (text && blank) {
+      status.textContent = '描画できるブロックがないため、保存すると白紙の画像になります。';
     } else if (text && dotFont?.failed) {
       status.textContent = 'PixelMplusを読み込めなかったため、端末のフォントを使用しています。';
     } else {
