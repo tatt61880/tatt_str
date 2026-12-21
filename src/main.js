@@ -58,7 +58,6 @@
     copyLabel = copyButton.querySelector('span');
 
     document.getElementById('version').textContent = VERSION_TEXT;
-    textInput.value = 'Hello!!';
 
     try {
       blockImage = await loadImage('./images/blocks.png?v=2023.11.11');
