@@ -400,10 +400,16 @@
       pendingCopy = null;
       resetCopyLabel();
     }
-    if (outputWidth > 16000 || outputHeight > 16000 || outputWidth * outputHeight > 16000000) {
+    const tooWide = outputWidth > 16000;
+    const tooTall = outputHeight > 16000;
+    const tooLarge = outputWidth * outputHeight > 16000000;
+    if (tooWide || tooTall || tooLarge) {
       canvasOutput.width = canvasOutput.height = 1;
       updateFitWidth();
-      status.textContent = '画像が大きすぎます。文字数や行数を減らしてください。';
+      status.textContent =
+        tooWide && !tooTall && !tooLarge
+          ? '画像の横幅が大きすぎます。長い行に改行を入れるか、フォントサイズを小さくしてください。'
+          : '画像が大きすぎます。文字数や行数を減らしてください。';
       saveButton.disabled = true;
       copyButton.disabled = true;
       return;
