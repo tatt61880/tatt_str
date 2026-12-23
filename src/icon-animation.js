@@ -172,4 +172,58 @@
       });
     };
   }
+
+  bind('.profile-icon', '小さなTattが集まって作者アイコンを描きます', 4.8, preparePortrait);
+
+  function preparePortrait(icon) {
+    // 96pxの原画は2px四方で1ドット。中央の1体を起点に、外側へ仲間を増やす。
+    const cells = [];
+    for (let y = 0; y < 48; y++) {
+      for (let x = 0; x < 48; x++) {
+        cells.push({ x, y, r: Math.hypot(x - 23, y - 23) });
+      }
+    }
+    return (t, reduced) => {
+      const pull = reduced ? 1 : ease((t - 0.5) / 2.15);
+      const merge = reduced ? 0 : ease((t - 3.6) / 0.48);
+      const size = mix(152, 222, pull);
+      const cell = size / (1 + 47 * pull * pull);
+      const radius = 1 + pull * pull * 42;
+      const origin = mix(23.5, 24, pull);
+      if (merge < 1) {
+        const color = ease((pull - 0.36) / 0.52);
+        const offset = -cell * origin;
+        const span = cell * 48;
+        ctx.save();
+        if (color > 0) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(offset, offset, span, span);
+        }
+        ctx.imageSmoothingEnabled = cell * ctx.getTransform().a < 96;
+        for (const { x, y, r } of cells) {
+          if (r >= radius) continue;
+          const dot = cell * (1 - 0.16 * pull) * ease((radius - r) / Math.max(1, radius * 0.2));
+          const left = (x + 0.5 - origin) * cell - dot / 2;
+          const top = (y + 0.5 - origin) * cell - dot / 2;
+          ctx.drawImage(icon, left, top, dot, dot);
+        }
+        // 原画のドットと小さなTattを重ね、白地を抜きながら色を付ける。
+        if (color > 0) {
+          ctx.imageSmoothingEnabled = false;
+          ctx.globalCompositeOperation = 'lighten';
+          ctx.globalAlpha = color;
+          ctx.drawImage(icon, offset, offset, span, span);
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.globalAlpha = color * ease((pull - 0.55) / 0.45) * 0.4;
+          ctx.drawImage(icon, offset, offset, span, span);
+        }
+        ctx.restore();
+      }
+      if (merge) {
+        ctx.globalAlpha = merge;
+        const side = mix(222, 152, ease((t - 4.08) / 0.34));
+        ctx.drawImage(icon, -side / 2, -side / 2, side, side);
+      }
+    };
+  }
 })();

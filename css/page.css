@@ -71,7 +71,7 @@ footer {
 
 .profile-icon {
   grid-row: span 2;
-  height: auto;
+  width: 96px;
 }
 
 .profile-name {
