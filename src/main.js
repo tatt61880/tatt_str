@@ -1,8 +1,6 @@
 (function () {
   'use strict';
 
-  const VERSION_TEXT = 'v2026.12.14';
-
   const ID_NO_BLOCK = -1;
   const ID_INITIAL = -2;
   const ID_TARGET = -3;
@@ -57,7 +55,6 @@
     copyButton = document.getElementById('copy-image');
     copyLabel = copyButton.querySelector('span');
 
-    document.getElementById('version').textContent = VERSION_TEXT;
     watchTextInput();
 
     try {
