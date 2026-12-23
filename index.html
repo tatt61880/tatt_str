@@ -11,12 +11,15 @@
   <link rel="stylesheet" href="./css/page.css">
   <script defer src="./src/header.js"></script>
   <script src="./src/main.js" defer></script>
+  <script src="./src/icon-animation.js" defer></script>
 </head>
 
 <body>
   <main id="contents">
     <header class="page-header" id="header">
-      <img src="./images/apple-touch-icon.png?2023.11.11" width="40" height="40" alt="">
+      <button id="logo" class="icon-button" type="button" aria-label="Taのアニメーションを再生" aria-haspopup="dialog" disabled>
+        <img src="./images/apple-touch-icon.png?2023.11.11" width="40" height="40" alt="">
+      </button>
       <h1 id="top"><a class="page-title">Tatt文字列生成ツール</a></h1>
       <small id="version"></small>
     </header>
@@ -124,6 +127,9 @@
       </div>
     </footer>
   </main>
+  <dialog id="icon-animation" aria-label="Tattのアニメーション">
+    <button class="icon-button" type="button" aria-label="アニメーションを閉じる"><canvas aria-hidden="true"></canvas></button>
+  </dialog>
 </body>
 
 </html>

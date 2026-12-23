@@ -149,3 +149,60 @@ a[target='_blank']::after {
       center / contain no-repeat;
   }
 }
+
+.icon-button {
+  display: block;
+  flex: none;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.icon-button:enabled {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.icon-button img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#logo {
+  width: 40px;
+}
+
+#logo:focus-visible {
+  outline-offset: -2px;
+}
+
+#icon-animation {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+}
+
+#icon-animation::backdrop {
+  background: transparent;
+}
+
+#icon-animation button,
+#icon-animation canvas {
+  width: 100%;
+  height: 100%;
+  outline-offset: -3px;
+}
+
+#icon-animation.from-pointer button {
+  outline: none;
+}
