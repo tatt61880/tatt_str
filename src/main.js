@@ -159,7 +159,7 @@
       const original = sizes.find((input) => input.checked);
       let sliding = false;
 
-      // 横に動き始めるまでは、通常のクリックと縦スクロールに任せる。
+      // 指が最初に上下へずれても、数字の列から始めた操作は横位置で選ぶ。
       function move(event) {
         if (event.pointerId !== start.pointerId) return;
         if (!event.buttons) {
@@ -168,7 +168,9 @@
         }
         if (!sliding) {
           const dx = Math.abs(event.clientX - start.clientX);
-          if (dx < 6 || dx <= Math.abs(event.clientY - start.clientY)) return;
+          const dy = Math.abs(event.clientY - start.clientY);
+          if (Math.max(dx, dy) < 6) return;
+          if (start.pointerType !== 'touch' && dx <= dy) return;
           sliding = true;
           if (start.pointerType === 'touch') slidingTouch = true;
           group.setPointerCapture(event.pointerId);
