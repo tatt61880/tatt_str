@@ -206,21 +206,9 @@
     }
   }
 
-  function createPng() {
-    return new Promise((resolve, reject) => {
-      canvasOutput.toBlob((blob) => {
-        if (blob) {
-          resolve(blob);
-        } else {
-          reject(new Error('PNG画像を作成できませんでした。'));
-        }
-      }, 'image/png');
-    });
-  }
-
   async function saveImage() {
     try {
-      const blob = await createPng();
+      const blob = await window.createTattPng(canvasOutput);
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
@@ -242,7 +230,7 @@
     if (pendingCopy) return;
     clearTimeout(copyTimer);
     copyLabel.textContent = 'コピー中…';
-    const png = createPng();
+    const png = window.createTattPng(canvasOutput);
     pendingCopy = png;
     // Safariでもクリック中に書き込みを開始できるように、PNGの生成を待たずに渡す。
     const write = async () => navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
